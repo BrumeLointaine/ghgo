@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>关于我们 - ghgo GitHub 文件加速工具</title>
+    <meta name="description" content="了解 ghgo 的诞生背景、工作原理以及我们如何利用基于 gh-proxy 反向代理技术帮助国内开发者解决 GitHub 下载慢的问题。">
+    <link rel="canonical" href="https://ghgo.de5.net/about.html">
+    <style>
+        body { font-family: -apple-system, system-ui, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 30px 20px; background: #f4f6fb; }
+        .card { background: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        h1 { color: #1c2233; margin-top: 0; font-size: 24px; border-bottom: 2px solid #3b6cf6; padding-bottom: 10px; display: inline-block; }
+        h2 { color: #1c2233; font-size: 18px; margin-top: 30px; }
+        p { color: #555; font-size: 15px; }
+        a { color: #3b6cf6; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-btn { display: inline-block; margin-top: 30px; padding: 10px 20px; background: #3b6cf6; color: #fff; border-radius: 8px; font-size: 14px; }
+        .back-btn:hover { background: #2f5ae0; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>关于 ghgo 文件加速</h1>
+        <p>由于网络环境的复杂性，国内开发者在访问 GitHub 并下载项目源码、Release 二进制文件或 Raw 单文件时，常常面临速度极慢、连接重置等令人沮丧的问题。</p>
+        
+        <h2>我们为什么做这个工具？</h2>
+        <p>市面上虽然有一些代理服务，但往往需要复杂的配置，或者满是广告。因此，我们开发了 <strong>ghgo</strong>。它的初衷很简单：提供一个干净、极速、即用即走的网页工具，让开发者把精力放在代码上，而不是等待下载进度条。</p>
+
+        <h2>它是如何工作的？</h2>
+        <p>本工具基于知名的开源项目 <a href="https://github.com/hunshcn/gh-proxy" target="_blank" rel="noopener">gh-proxy</a> 构建。ghgo 本身不存储任何 GitHub 上的文件，而是利用部署在边缘网络的加速节点（反向代理）来中转你的下载请求。当你粘贴一个 GitHub 链接时，系统会自动将其转换为经过加速的镜像链接，从而绕过网络拥堵。</p>
+        <p>我们提供了多个公共节点，并在网页端加入了“一键测速”功能，以便你可以根据自己所在的网络环境选择响应最快的节点。</p>
+
+        <h2>安全性说明</h2>
+        <p>我们不记录你请求的链接，也不保存你下载的文件。对于安全性要求极高的可执行文件，我们强烈建议你在下载后，前往项目官方页面核对文件的 SHA256 校验码或 GPG 签名。</p>
+
+        <a href="/" class="back-btn">← 返回首页使用工具</a>
+    </div>
+</body>
+</html>
