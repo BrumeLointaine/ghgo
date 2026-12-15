@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>隐私政策 - ghgo GitHub 文件加速工具</title>
     <meta name="description" content="ghgo 的隐私政策声明。说明我们如何保护您的数据，我们收集哪些匿名信息，以及我们如何确保您的下载安全。">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1220">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script>(function(){try{var s=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',s?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
     <link rel="canonical" href="https://ghgo.de5.net/privacy.html">
     <style>
-        body { font-family: -apple-system, system-ui, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 30px 20px; background: #f4f6fb; }
-        .card { background: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        h1 { color: #1c2233; margin-top: 0; font-size: 24px; border-bottom: 2px solid #3b6cf6; padding-bottom: 10px; display: inline-block; }
-        h2 { color: #1c2233; font-size: 18px; margin-top: 30px; }
-        p, li { color: #555; font-size: 15px; }
-        a { color: #3b6cf6; text-decoration: none; }
+
+        :root{--bg:#f4f6fb;--card:#fff;--text:#1c2233;--muted:#555;--primary:#3b6cf6;--primary-hover:#2f5ae0}
+        :root[data-theme="dark"]{--bg:#0e1220;--card:#171d30;--text:#e9edf6;--muted:#a7b0c4;--primary:#5b86ff;--primary-hover:#6f95ff}
+        body { font-family: -apple-system, system-ui, sans-serif; line-height: 1.7; color: var(--text); max-width: 800px; margin: 0 auto; padding: 30px 20px; background: var(--bg); }
+        .card { background: var(--card); padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        h1 { color: var(--text); margin-top: 0; font-size: 24px; border-bottom: 2px solid var(--primary); padding-bottom: 10px; display: inline-block; }
+        h2 { color: var(--text); font-size: 18px; margin-top: 30px; }
+        p, li { color: var(--muted); font-size: 15px; }
+        a { color: var(--primary); text-decoration: none; }
         a:hover { text-decoration: underline; }
-        .back-btn { display: inline-block; margin-top: 30px; padding: 10px 20px; background: #3b6cf6; color: #fff; border-radius: 8px; font-size: 14px; }
-        .back-btn:hover { background: #2f5ae0; text-decoration: none; }
+        .back-btn { display: inline-block; margin-top: 30px; padding: 10px 20px; background: var(--primary); color: #fff; border-radius: 8px; font-size: 14px; }
+        .back-btn:hover { background: var(--primary-hover); text-decoration: none; }
     </style>
 </head>
 <body>
@@ -30,15 +39,15 @@
 
         <h2>2. 我们不收集什么信息？</h2>
         <ul>
-            <li><strong>不记录下载链接：</strong> 您在输入框粘贴的 GitHub 链接仅用于生成加速地址，我们不会在服务器端记录或存储这些链接。</li>
+            <li><strong>不主动保存下载链接：</strong> 您粘贴的链接只用于生成和中转加速地址，本工具不会把链接存入数据库。但代理节点、Cloudflare 等基础服务在转发请求时，技术上可以看到您的 IP 地址和请求的完整链接，并可能保留常规访问日志。请勿粘贴带 Token 或签名的私有链接。</li>
             <li><strong>不存储文件：</strong> 本工具（基于 gh-proxy）仅作为反向代理转发请求，我们不会下载、保存或分享您通过加速节点下载的任何文件。</li>
         </ul>
 
         <h2>3. 本地存储 (LocalStorage)</h2>
-        <p>为了提升您的浏览体验，本工具使用了浏览器的 LocalStorage 技术来记住您的深色/浅色主题偏好。这完全保存在您的本地浏览器中，您可以随时清理浏览器缓存将其删除。</p>
+        <p>为了提升您的浏览体验，本工具使用浏览器的 LocalStorage 记住您的深色/浅色主题偏好和上次选择的加速节点。这完全保存在您的本地浏览器中，不会上传到服务器，您可以随时清理浏览器缓存将其删除。</p>
 
         <h2>4. 第三方服务</h2>
-        <p>当您使用加速功能时，您的请求会经过第三方公共加速节点。请注意，第三方节点可能有其独立的隐私政策。本工具无法控制第三方节点的数据记录行为。</p>
+        <p>当您使用加速功能时，您的请求会经过所选的加速节点（包括第三方公共节点）；点击「一键测速」会向各节点发送测试请求，获取 Releases 时会请求 GitHub API。第三方节点和 GitHub 可能有其独立的隐私政策，本工具无法控制它们的数据记录行为。</p>
 
         <a href="/" class="back-btn">← 返回首页</a>
     </div>

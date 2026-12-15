@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>关于我们 - ghgo GitHub 文件加速工具</title>
     <meta name="description" content="了解 ghgo 的诞生背景、工作原理以及我们如何利用基于 gh-proxy 反向代理技术帮助国内开发者解决 GitHub 下载慢的问题。">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1220">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script>(function(){try{var s=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',s?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
     <link rel="canonical" href="https://ghgo.de5.net/about.html">
     <style>
-        body { font-family: -apple-system, system-ui, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 30px 20px; background: #f4f6fb; }
-        .card { background: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        h1 { color: #1c2233; margin-top: 0; font-size: 24px; border-bottom: 2px solid #3b6cf6; padding-bottom: 10px; display: inline-block; }
-        h2 { color: #1c2233; font-size: 18px; margin-top: 30px; }
-        p { color: #555; font-size: 15px; }
-        a { color: #3b6cf6; text-decoration: none; }
+
+        :root{--bg:#f4f6fb;--card:#fff;--text:#1c2233;--muted:#555;--primary:#3b6cf6;--primary-hover:#2f5ae0}
+        :root[data-theme="dark"]{--bg:#0e1220;--card:#171d30;--text:#e9edf6;--muted:#a7b0c4;--primary:#5b86ff;--primary-hover:#6f95ff}
+        body { font-family: -apple-system, system-ui, sans-serif; line-height: 1.7; color: var(--text); max-width: 800px; margin: 0 auto; padding: 30px 20px; background: var(--bg); }
+        .card { background: var(--card); padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        h1 { color: var(--text); margin-top: 0; font-size: 24px; border-bottom: 2px solid var(--primary); padding-bottom: 10px; display: inline-block; }
+        h2 { color: var(--text); font-size: 18px; margin-top: 30px; }
+        p { color: var(--muted); font-size: 15px; }
+        a { color: var(--primary); text-decoration: none; }
         a:hover { text-decoration: underline; }
-        .back-btn { display: inline-block; margin-top: 30px; padding: 10px 20px; background: #3b6cf6; color: #fff; border-radius: 8px; font-size: 14px; }
-        .back-btn:hover { background: #2f5ae0; text-decoration: none; }
+        .back-btn { display: inline-block; margin-top: 30px; padding: 10px 20px; background: var(--primary); color: #fff; border-radius: 8px; font-size: 14px; }
+        .back-btn:hover { background: var(--primary-hover); text-decoration: none; }
     </style>
 </head>
 <body>
@@ -31,7 +40,7 @@
         <p>我们提供了多个公共节点，并在网页端加入了“一键测速”功能，以便你可以根据自己所在的网络环境选择响应最快的节点。</p>
 
         <h2>安全性说明</h2>
-        <p>我们不记录你请求的链接，也不保存你下载的文件。对于安全性要求极高的可执行文件，我们强烈建议你在下载后，前往项目官方页面核对文件的 SHA256 校验码或 GPG 签名。</p>
+        <p>我们不主动保存你请求的链接，也不存储你下载的文件；但代理节点在转发时能看到你的 IP 和请求链接，请勿使用带 Token 的私有链接。对于安全性要求极高的可执行文件，我们强烈建议你在下载后，前往项目官方页面核对文件的 SHA256 校验码或 GPG 签名。</p>
 
         <a href="/" class="back-btn">← 返回首页使用工具</a>
     </div>
