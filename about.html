@@ -14,17 +14,20 @@
     <link rel="canonical" href="https://ghgo.de5.net/about.html">
     <style>
 
-        :root{--bg:#f4f6fb;--card:#fff;--text:#1c2233;--muted:#555;--primary:#3b6cf6;--primary-hover:#2f5ae0}
-        :root[data-theme="dark"]{--bg:#0e1220;--card:#171d30;--text:#e9edf6;--muted:#a7b0c4;--primary:#5b86ff;--primary-hover:#6f95ff}
+        :root{--bg:#f4f6fb;--card:#fff;--text:#1c2233;--muted:#556078;--border:#dde3ef;--primary:#3563e8;--primary-hover:#2a52cc;--primary-ring:rgba(53,99,232,.32)}
+        :root[data-theme="dark"]{--bg:#0e1220;--card:#171d30;--text:#e9edf6;--muted:#b4bdd2;--border:#2e3852;--primary:#6d93ff;--primary-hover:#82a4ff;--primary-ring:rgba(109,147,255,.38)}
         body { font-family: -apple-system, system-ui, sans-serif; line-height: 1.7; color: var(--text); max-width: 800px; margin: 0 auto; padding: 30px 20px; background: var(--bg); }
-        .card { background: var(--card); padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .card { background: var(--card); border: 1px solid var(--border); padding: clamp(24px,5vw,40px); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
         h1 { color: var(--text); margin-top: 0; font-size: 24px; border-bottom: 2px solid var(--primary); padding-bottom: 10px; display: inline-block; }
         h2 { color: var(--text); font-size: 18px; margin-top: 30px; }
         p { color: var(--muted); font-size: 15px; }
         a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        a:focus-visible { outline: 3px solid var(--primary-ring); outline-offset: 2px; border-radius: 4px; }
         a:hover { text-decoration: underline; }
-        .back-btn { display: inline-block; margin-top: 30px; padding: 10px 20px; background: var(--primary); color: #fff; border-radius: 8px; font-size: 14px; }
+        .back-btn { display: inline-block; margin-top: 30px; padding: 11px 22px; font-weight: 600; background: var(--primary); color: #fff; border-radius: 8px; font-size: 14px; }
         .back-btn:hover { background: var(--primary-hover); text-decoration: none; }
+        @media (max-width: 560px) { body { padding: 20px 14px; } .back-btn { display: block; text-align: center; } }
     </style>
 </head>
 <body>
